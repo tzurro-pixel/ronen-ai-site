@@ -8,6 +8,7 @@ export default function Reveal({
   delay = 0,
   threshold = 0.18,
   children,
+  ...props
 }) {
   const elementRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -47,6 +48,7 @@ export default function Reveal({
       ref={elementRef}
       className={`reveal ${isVisible ? "reveal-visible" : ""} ${className}`.trim()}
       style={{ "--reveal-delay": `${delay}ms` }}
+      {...props}
     >
       {children}
     </Tag>

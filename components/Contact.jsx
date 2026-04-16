@@ -63,7 +63,7 @@ export default function Contact({ content }) {
         <h2 className="text-2xl font-bold sm:text-3xl">{content.title}</h2>
         <p className="mt-3 max-w-3xl text-lg text-[#4f6677]">{content.text}</p>
 
-        <form onSubmit={onSubmit} className="mt-7 space-y-4" noValidate>
+        <form id="contact-form" onSubmit={onSubmit} className="mt-7 space-y-4" noValidate>
           <label className="block space-y-2">
             <span className="text-sm font-medium text-[#335264]">{content.labels.name}</span>
             <input

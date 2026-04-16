@@ -23,6 +23,14 @@ body {
   color: var(--foreground);
 }
 
+#ai-leads,
+#ai-automation,
+#ai-support,
+#ai-fit,
+#contact-form {
+  scroll-margin-top: 110px;
+}
+
 ::selection {
   background: rgba(58, 175, 169, 0.24);
 }

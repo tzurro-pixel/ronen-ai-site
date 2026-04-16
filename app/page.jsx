@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import AiSolutions from "@/components/AiSolutions";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -20,6 +21,7 @@ export default function HomePage() {
         <About content={content.about} />
         <Services content={content.services} />
         <Projects content={content.projects} projects={projects} />
+        <AiSolutions content={content.aiSolutions} />
         <Contact content={content.contact} />
       </main>
       <Footer content={content.footer} />
