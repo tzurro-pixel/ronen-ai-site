@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 const TYPING_SPEED_MS = 40;
 
@@ -8,6 +8,67 @@ export default function Hero({ content }) {
   const [isHeroVisible, setIsHeroVisible] = useState(false);
   const [typedMessage, setTypedMessage] = useState("");
   const videoRef = useRef(null);
+  const quickRepliesWrapRef = useRef(null);
+  const quickReplyItemRefs = useRef([]);
+  const [hoveredQuickReplyIndex, setHoveredQuickReplyIndex] = useState(null);
+  const [quickReplyHighlight, setQuickReplyHighlight] = useState({
+    top: 0,
+    left: 0,
+    width: 0,
+    height: 0,
+    opacity: 0,
+  });
+
+  const defaultQuickReplyHighlightIndex = useMemo(() => {
+    const idx = content.quickReplies.findIndex((r) => r.target === "#ai-fit");
+    return idx >= 0 ? idx : 0;
+  }, [content.quickReplies]);
+
+  const activeQuickReplyIndex =
+    hoveredQuickReplyIndex ?? defaultQuickReplyHighlightIndex;
+
+  const syncQuickReplyHighlight = useCallback(() => {
+    const wrap = quickRepliesWrapRef.current;
+    const itemEl = quickReplyItemRefs.current[activeQuickReplyIndex];
+    if (!wrap || !itemEl) {
+      return;
+    }
+
+    const wrapRect = wrap.getBoundingClientRect();
+    const itemRect = itemEl.getBoundingClientRect();
+
+    setQuickReplyHighlight({
+      top: itemRect.top - wrapRect.top,
+      left: itemRect.left - wrapRect.left,
+      width: itemRect.width,
+      height: itemRect.height,
+      opacity: 1,
+    });
+  }, [activeQuickReplyIndex]);
+
+  useLayoutEffect(() => {
+    syncQuickReplyHighlight();
+  }, [syncQuickReplyHighlight, content.quickReplies]);
+
+  useEffect(() => {
+    const wrap = quickRepliesWrapRef.current;
+    if (!wrap) {
+      return;
+    }
+
+    const ro = new ResizeObserver(() => {
+      syncQuickReplyHighlight();
+    });
+    ro.observe(wrap);
+    window.addEventListener("scroll", syncQuickReplyHighlight, { passive: true });
+    window.addEventListener("resize", syncQuickReplyHighlight);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", syncQuickReplyHighlight);
+      window.removeEventListener("resize", syncQuickReplyHighlight);
+    };
+  }, [syncQuickReplyHighlight]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -102,7 +163,9 @@ export default function Hero({ content }) {
           <h1 id="hero-main-title" className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
             {content.title}
           </h1>
-          <h2 className="mt-3 text-lg font-medium text-white/90 sm:text-2xl">{content.subtitle}</h2>
+          <h2 className="mt-3 text-center text-lg font-medium text-white/90 sm:text-2xl">
+            {content.subtitle}
+          </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-white/85 sm:text-lg">
             {content.supportingText}
           </p>
@@ -132,23 +195,51 @@ export default function Hero({ content }) {
             </p>
           </div>
 
-          <p className="mt-4 text-sm font-bold text-[#3f5d70] sm:text-base">
-            איך אתה מעוניין לשפר ביצועים עם AI?
-          </p>
+          <div
+            ref={quickRepliesWrapRef}
+            className="relative mt-4"
+            onMouseLeave={() => setHoveredQuickReplyIndex(null)}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute z-0 rounded-xl transition-[top,left,width,height,opacity] duration-300 ease-out motion-reduce:transition-none"
+              style={{
+                top: quickReplyHighlight.top,
+                left: quickReplyHighlight.left,
+                width: quickReplyHighlight.width,
+                height: quickReplyHighlight.height,
+                opacity: quickReplyHighlight.opacity,
+                backgroundColor: "var(--secondary)",
+              }}
+            />
+            <ul className="relative z-[1] grid gap-2 sm:grid-cols-2" aria-label="אפשרויות ניווט מהיר">
+              {content.quickReplies.map((reply, index) => {
+                const isActive = index === activeQuickReplyIndex;
 
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2" aria-label="אפשרויות ניווט מהיר">
-            {content.quickReplies.map((reply) => (
-              <li key={reply.label}>
-                <button
-                  type="button"
-                  onClick={() => handleReplyClick(reply.target)}
-                  className="motion-button w-full cursor-pointer rounded-xl border border-[#c7dce8] bg-white/90 px-4 py-2.5 text-right text-sm font-medium text-[#1f4c5b] hover:border-[#3AAFA9] hover:bg-[#eef7fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3AAFA9] sm:text-base"
-                >
-                  {reply.label}
-                </button>
-              </li>
-            ))}
-          </ul>
+                return (
+                  <li
+                    key={reply.label}
+                    ref={(el) => {
+                      quickReplyItemRefs.current[index] = el;
+                    }}
+                    onMouseEnter={() => setHoveredQuickReplyIndex(index)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleReplyClick(reply.target)}
+                      className={`motion-button relative z-[1] w-full cursor-pointer rounded-xl border px-4 py-2.5 text-right text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3AAFA9] sm:text-base ${
+                        isActive
+                          ? "border-transparent bg-transparent text-white"
+                          : "border-[#c7dce8] bg-white/90 text-[#1f4c5b] hover:border-[#3AAFA9]/60"
+                      }`}
+                    >
+                      {reply.label}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

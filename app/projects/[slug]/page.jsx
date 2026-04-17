@@ -68,21 +68,21 @@ export default function ProjectPage({ params }) {
 
         <section className="space-y-5">
           <Reveal as="div" delay={130}>
-            <h2 className="text-xl font-semibold text-[#102a3a]">
+            <h2 className="text-right text-xl font-semibold text-[#102a3a]">
               {content.projects.detailSections.challenge}
             </h2>
             <p className="mt-2 leading-relaxed text-[#4f6677]">{project.challenge}</p>
           </Reveal>
 
           <Reveal as="div" delay={180}>
-            <h2 className="text-xl font-semibold text-[#102a3a]">
+            <h2 className="text-right text-xl font-semibold text-[#102a3a]">
               {content.projects.detailSections.solution}
             </h2>
             <p className="mt-2 leading-relaxed text-[#4f6677]">{project.solution}</p>
           </Reveal>
 
           <Reveal as="div" delay={230}>
-            <h2 className="text-xl font-semibold text-[#102a3a]">
+            <h2 className="text-right text-xl font-semibold text-[#102a3a]">
               {content.projects.detailSections.impact}
             </h2>
             <p className="mt-2 leading-relaxed text-[#4f6677]">{project.impact}</p>

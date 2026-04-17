@@ -5,7 +5,7 @@ export default function Footer({ content }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#0f2a39] bg-[#0B1F2A]">
+    <footer className="relative border-t border-[#0f2a39] bg-[#0B1F2A] shadow-[0_-20px_48px_-28px_rgba(0,0,0,0.35)]">
       <Reveal className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
         <nav aria-label="Footer" className="flex flex-wrap gap-4">
           {content.nav.map((item) => (
