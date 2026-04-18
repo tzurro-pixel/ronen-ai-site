@@ -68,14 +68,14 @@ export default function SiteHeader({ content }) {
     <header
       className={`sticky top-0 z-50 border-b transition-all duration-200 ${
         isScrolled
-          ? "border-[#d9e2e8]/90 bg-white/90 shadow-sm backdrop-blur-md"
-          : "border-transparent bg-[#f5f7f9]/95 backdrop-blur-sm"
+          ? "border-[color:var(--border)] bg-white/90 shadow-sm backdrop-blur-md"
+          : "border-transparent bg-[color:var(--background)]/95 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/#top"
-          className="motion-link text-base font-bold text-[#102a3a] sm:text-lg"
+          className="motion-link text-base font-bold text-[var(--foreground)] sm:text-lg"
           onClick={() => setIsMenuOpen(false)}
         >
           {content.brand}
@@ -84,7 +84,7 @@ export default function SiteHeader({ content }) {
         <button
           type="button"
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="rounded-lg border border-[#cdd8df] px-3 py-2 text-sm font-medium text-[#264354] transition hover:border-[#3AAFA9] hover:bg-[#eef8f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3AAFA9] md:hidden"
+          className="rounded-lg border border-[color:var(--border)] px-3 py-2 text-sm font-medium text-[var(--muted)] transition hover:border-[color:var(--accent-soft)] hover:bg-[rgba(124,58,237,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent)] md:hidden"
           aria-expanded={isMenuOpen}
           aria-controls="site-menu"
           aria-label={isMenuOpen ? content.closeButtonLabel : content.menuButtonLabel}
@@ -101,8 +101,8 @@ export default function SiteHeader({ content }) {
                   onClick={() => setIsMenuOpen(false)}
                   className={`motion-link rounded-full px-4 py-2 text-sm font-medium ${
                     pathname === "/" && activeHref === item.href
-                      ? "bg-[#5B8DEF] text-white"
-                      : "text-[#345060] hover:bg-[#e9f4f4] hover:text-[#102a3a]"
+                      ? "bg-[linear-gradient(135deg,var(--primary),#3b82f6_62%,var(--accent))] text-white shadow-[0_12px_20px_-14px_rgba(37,99,235,0.62)]"
+                      : "text-[var(--muted)] hover:bg-[rgba(124,58,237,0.09)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   {item.label}
@@ -115,7 +115,7 @@ export default function SiteHeader({ content }) {
 
       <div
         id="site-menu"
-        className={`overflow-hidden border-t border-[#d9e2e8] bg-white transition-[max-height,opacity] duration-200 md:hidden ${
+        className={`overflow-hidden border-t border-[color:var(--border)] bg-white transition-[max-height,opacity] duration-200 md:hidden ${
           isMenuOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -128,8 +128,8 @@ export default function SiteHeader({ content }) {
                   onClick={() => setIsMenuOpen(false)}
                   className={`block rounded-lg px-3 py-2 text-sm font-medium ${
                     pathname === "/" && activeHref === item.href
-                      ? "bg-[#5B8DEF] text-white"
-                      : "text-[#345060] hover:bg-[#e9f4f4] hover:text-[#102a3a]"
+                      ? "bg-[linear-gradient(135deg,var(--primary),#3b82f6_62%,var(--accent))] text-white"
+                      : "text-[var(--muted)] hover:bg-[rgba(124,58,237,0.09)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   {item.label}

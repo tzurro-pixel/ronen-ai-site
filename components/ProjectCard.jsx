@@ -2,15 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 
+const tagToneClass = {
+  "AI Chat": "chip-soft-purple",
+  Workflow: "chip-soft-blue",
+  אוטומציה: "chip-soft-cyan",
+};
+
 export default function ProjectCard({ project, ctaLabel, delay = 0 }) {
+  const toneClass = tagToneClass[project.tag] ?? "chip-soft-blue";
+
   return (
     <Reveal
       as="article"
       delay={delay}
-      className="motion-card project-card group relative overflow-hidden rounded-2xl border border-[#d6e0ea] bg-white hover:border-[#c5d3e3]"
+      className="motion-card project-card group relative overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white hover:border-[color:var(--accent-soft)]"
     >
       {project.image ? (
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#dbe4ed]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#dfe8f5]">
           <Image
             src={project.image}
             alt={project.title}
@@ -21,24 +29,28 @@ export default function ProjectCard({ project, ctaLabel, delay = 0 }) {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(11,31,42,0.04),rgba(11,31,42,0.16))] transition-opacity duration-300 group-hover:opacity-90"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(15,23,42,0.05),rgba(37,99,235,0.12),rgba(124,58,237,0.16))] transition-opacity duration-300 group-hover:opacity-90"
           />
           {project.tag ? (
-            <span className="absolute end-3 top-3 inline-flex items-center rounded-full bg-[linear-gradient(135deg,rgba(91,141,239,0.9),rgba(58,175,169,0.9))] px-3 py-1 text-xs font-medium tracking-wide text-white shadow-[0_8px_18px_-10px_rgba(11,31,42,0.45)]">
+            <span
+              className={`absolute end-3 top-3 inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide shadow-[0_8px_16px_-11px_rgba(15,23,42,0.3)] ${toneClass}`}
+            >
               {project.tag}
             </span>
           ) : null}
         </div>
       ) : null}
       <div className="space-y-3 p-6 sm:p-7">
-        <h3 className="text-right text-xl font-semibold leading-snug text-[#102a3a]">{project.title}</h3>
-        <p className="project-card-desc text-right leading-relaxed text-[#4f6677]">{project.shortDescription}</p>
+        <h3 className="text-right text-xl font-semibold leading-snug text-[var(--foreground)]">{project.title}</h3>
+        <p className="project-card-desc text-right leading-relaxed text-[var(--muted)]">{project.shortDescription}</p>
         {project.result ? (
-          <p className="text-right text-sm font-semibold text-[#245b72]">{project.result}</p>
+          <p className="inline-flex rounded-full bg-[rgba(37,99,235,0.08)] px-3 py-1 text-right text-sm font-semibold text-[var(--primary)]">
+            {project.result}
+          </p>
         ) : null}
         <Link
           href={`/projects/${project.slug}`}
-          className="motion-link inline-flex items-center font-semibold text-[#3AAFA9] transition-colors hover:text-[#2f9792]"
+          className="motion-link accent-link inline-flex items-center pt-1 font-semibold"
         >
           {ctaLabel}
         </Link>

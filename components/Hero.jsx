@@ -140,7 +140,7 @@ export default function Hero({ content }) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden text-[#102a3a]"
+      className="relative overflow-hidden text-[var(--foreground)]"
       aria-labelledby="hero-main-title"
     >
       <video
@@ -154,9 +154,22 @@ export default function Hero({ content }) {
         <source src="/videos/blue-neui.mp4" type="video/mp4" />
       </video>
 
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(140deg,rgba(15,23,42,0.42),rgba(37,99,235,0.3),rgba(124,58,237,0.14))]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-14 top-16 z-0 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.24)_0%,transparent_72%)] blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-12 bottom-8 z-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.3)_0%,transparent_72%)] blur-3xl"
+      />
+
       <div className="relative z-[1] mx-auto max-w-7xl px-3 py-14 sm:px-4 sm:py-16 lg:px-5 lg:py-20">
         <div
-          className={`mx-auto max-w-4xl rounded-2xl bg-[linear-gradient(140deg,rgba(11,31,42,0.34),rgba(11,31,42,0.2))] px-4 py-4 text-center text-white shadow-[0_10px_30px_rgba(11,31,42,0.16)] backdrop-blur-[2px] sm:px-6 sm:py-5 transition-all duration-700 ease-out motion-reduce:transition-none ${
+          className={`mx-auto max-w-4xl rounded-2xl bg-[linear-gradient(140deg,rgba(15,23,42,0.66),rgba(37,99,235,0.46),rgba(124,58,237,0.2))] px-4 py-4 text-center text-white shadow-[0_14px_34px_rgba(15,23,42,0.26)] backdrop-blur-[2px] sm:px-6 sm:py-5 transition-all duration-700 ease-out motion-reduce:transition-none ${
             isHeroVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
           }`}
         >
@@ -172,23 +185,23 @@ export default function Hero({ content }) {
         </div>
 
         <div
-          className={`relative mx-auto mt-8 w-full max-w-3xl rounded-2xl border border-white/55 bg-[linear-gradient(140deg,rgba(255,255,255,0.86),rgba(255,255,255,0.72))] px-4 py-4 shadow-[0_28px_72px_rgba(16,42,58,0.16),0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-[8px] sm:px-5 md:mt-10 md:max-w-[46rem] ${
+          className={`relative mx-auto mt-8 w-full max-w-3xl rounded-2xl border border-white/65 bg-[linear-gradient(140deg,rgba(255,255,255,0.92),rgba(243,248,255,0.86),rgba(239,244,255,0.8))] px-4 py-4 shadow-[0_28px_72px_rgba(37,99,235,0.2),0_0_0_1px_rgba(255,255,255,0.26)] backdrop-blur-[8px] sm:px-5 md:mt-10 md:max-w-[46rem] ${
             isHeroVisible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
           } transition-all duration-700 ease-out md:delay-150 motion-reduce:transition-none`}
         >
-          <div className="flex items-center gap-2 border-b border-[#dce8ef] pb-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#3AAFA9]" aria-hidden="true" />
-            <p id="hero-chat-title" className="text-sm font-medium text-[#4f6677]">
+          <div className="flex items-center gap-2 border-b border-[color:var(--border)] pb-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            <p id="hero-chat-title" className="text-sm font-medium text-[var(--muted)]">
               {content.introLabel} - {content.messageTwo}
             </p>
           </div>
 
-          <div className="mt-4 rounded-2xl rounded-tr-md border border-[#d6e8e7] bg-[#f2fbfa] px-4 py-3">
-            <p className="whitespace-pre-line leading-relaxed text-[#173849] sm:text-lg">
+          <div className="mt-4 rounded-2xl rounded-tr-md border border-[color:var(--border)] bg-[linear-gradient(160deg,#f8fbff,#f2f6ff)] px-4 py-3">
+            <p className="whitespace-pre-line leading-relaxed text-[var(--foreground)] sm:text-lg">
               {typedMessage}
               {typedMessage.length < content.messageOne.length ? (
                 <span
-                  className="mr-0.5 inline-block h-5 w-0.5 animate-pulse bg-[#5f889e] align-middle"
+                  className="mr-0.5 inline-block h-5 w-0.5 animate-pulse bg-[var(--accent-soft)] align-middle"
                   aria-hidden="true"
                 />
               ) : null}
@@ -209,7 +222,7 @@ export default function Hero({ content }) {
                 width: quickReplyHighlight.width,
                 height: quickReplyHighlight.height,
                 opacity: quickReplyHighlight.opacity,
-                backgroundColor: "var(--secondary)",
+                background: "linear-gradient(135deg,var(--primary),var(--accent))",
               }}
             />
             <ul className="relative z-[1] grid gap-2 sm:grid-cols-2" aria-label="אפשרויות ניווט מהיר">
@@ -227,10 +240,10 @@ export default function Hero({ content }) {
                     <button
                       type="button"
                       onClick={() => handleReplyClick(reply.target)}
-                      className={`motion-button relative z-[1] w-full cursor-pointer rounded-xl border px-4 py-2.5 text-right text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3AAFA9] sm:text-base ${
+                      className={`motion-button relative z-[1] w-full cursor-pointer rounded-xl border px-4 py-2.5 text-right text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-base ${
                         isActive
                           ? "border-transparent bg-transparent text-white"
-                          : "border-[#c7dce8] bg-white/90 text-[#1f4c5b] hover:border-[#3AAFA9]/60"
+                          : "border-[color:var(--border)] bg-white/90 text-[var(--muted)] hover:border-[color:var(--accent-soft)] hover:text-[var(--foreground)]"
                       }`}
                     >
                       {reply.label}

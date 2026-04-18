@@ -3,41 +3,82 @@ import SectionIntro from "./SectionIntro";
 import SectionLayout from "./SectionLayout";
 
 const ctaButtonClass =
-  "cta-button motion-button mt-7 inline-flex items-center justify-center rounded-full bg-[#3AAFA9] px-6 py-3 font-semibold text-white shadow-[0_4px_20px_-6px_rgba(58,175,169,0.55)] transition-[transform,box-shadow,background-color] duration-200 hover:bg-[#2f9792] hover:shadow-[0_10px_28px_-8px_rgba(47,151,146,0.55)] active:translate-y-px active:shadow-md";
+  "cta-button cta-gradient-btn motion-button inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold active:translate-y-px";
+
+const signalChips = [
+  { label: "אתגר עסקי", tone: "chip-soft-purple" },
+  { label: "פתרון AI", tone: "chip-soft-blue" },
+  { label: "תועלת מדידה", tone: "chip-soft-cyan" },
+];
 
 export default function AiSolutions({ content }) {
   return (
     <SectionLayout id="ai-solutions-overview" variant="cool" padding="default" withTechGrid>
       <div className="mb-10 max-w-4xl sm:mb-14">
         <Reveal>
-          <SectionIntro title={content.title} />
+          <SectionIntro title={content.title} accent="blend" />
         </Reveal>
       </div>
 
-      <div className="space-y-6 lg:space-y-8">
+      <div className="space-y-7 lg:space-y-9">
         {content.items.map((item, index) => (
           <Reveal
             as="section"
             id={item.id}
             key={item.id}
             delay={index * 75}
-            className={`relative overflow-hidden rounded-2xl border border-white/80 bg-white/90 px-6 py-9 shadow-[0_8px_36px_-16px_rgba(11,31,42,0.1)] backdrop-blur-sm sm:px-9 sm:py-11 ${
+            className={`relative overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white px-6 py-8 shadow-[0_16px_36px_-22px_rgba(37,99,235,0.24)] backdrop-blur-sm sm:px-9 sm:py-10 ${
               index % 2 === 0 ? "lg:me-0 lg:ms-4" : "lg:me-4 lg:ms-0"
             }`}
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute start-0 top-0 h-[3px] w-full bg-gradient-to-l from-transparent via-[#3AAFA9]/25 to-transparent sm:h-0.5"
+              className="pointer-events-none absolute start-0 top-0 h-[3px] w-full bg-gradient-to-l from-transparent via-[var(--primary)]/60 to-transparent sm:h-0.5"
             />
-            <div className="relative max-w-4xl">
-              <h3 className="text-xl font-semibold tracking-tight text-[#102a3a] sm:text-2xl">
+            <div className="relative max-w-4xl space-y-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center rounded-full bg-[rgba(37,99,235,0.1)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
+                  מקרה {index + 1}
+                </span>
+                <div className="hidden sm:flex flex-wrap items-center justify-end gap-2">
+                  {signalChips.map((chip) => (
+                    <span
+                      key={`${item.id}-${chip.label}`}
+                      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${chip.tone}`}
+                    >
+                      {chip.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
                 {item.title}
               </h3>
-              <p className="mt-4 leading-relaxed text-[#4f6677] sm:mt-5 sm:text-lg">{item.description}</p>
+              <div
+                className={`rounded-xl border p-5 sm:p-6 ${
+                  index % 2 === 0
+                    ? "border-[#dce7f6] bg-[linear-gradient(160deg,#f8fbff,#f3f7ff)]"
+                    : "border-[#e2e6f8] bg-[linear-gradient(160deg,#fafaff,#f5f3ff)]"
+                }`}
+              >
+                <p className="leading-relaxed text-[var(--muted)] sm:text-lg">{item.description}</p>
+              </div>
             </div>
-            <a href="#contact-form" className={ctaButtonClass}>
-              {item.ctaLabel}
-            </a>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-2 sm:hidden">
+                {signalChips.map((chip) => (
+                  <span
+                    key={`${item.id}-mobile-${chip.label}`}
+                    className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${chip.tone}`}
+                  >
+                    {chip.label}
+                  </span>
+                ))}
+              </div>
+              <a href="#contact-form" className={ctaButtonClass}>
+                {item.ctaLabel}
+              </a>
+            </div>
           </Reveal>
         ))}
       </div>

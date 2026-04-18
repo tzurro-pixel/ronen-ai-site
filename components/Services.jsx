@@ -23,7 +23,7 @@ export default function Services({ content }) {
     <SectionLayout id="services" variant="white" padding="default" withTechGrid>
       <div className="mb-11 sm:mb-14">
         <Reveal>
-          <SectionIntro title={content.title} />
+          <SectionIntro title={content.title} accent="blue" />
         </Reveal>
       </div>
       <div className="grid gap-6 md:grid-cols-3 md:gap-7">
@@ -32,11 +32,11 @@ export default function Services({ content }) {
             as="article"
             key={service.title}
             delay={index * 85}
-            className="motion-card group relative overflow-hidden rounded-2xl border border-[#dce5ee] bg-white/95 p-6 backdrop-blur-[2px] sm:p-7 hover:border-[#c8d6e4]"
+            className="motion-card group relative overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white p-6 backdrop-blur-[2px] sm:p-7 hover:border-[color:var(--accent-soft)]"
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute -end-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(58,175,169,0.07)_0%,transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="pointer-events-none absolute -end-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.14)_0%,transparent_72%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             />
             <div className="service-icon-badge mx-auto mb-5">
               <Image
@@ -47,8 +47,8 @@ export default function Services({ content }) {
                 className="service-icon service-icon-float h-9 w-9 sm:h-11 sm:w-11"
               />
             </div>
-            <h3 className="relative text-xl font-semibold text-[#102a3a]">{service.title}</h3>
-            <p className="relative mt-3 leading-relaxed text-[#4f6677]">{service.description}</p>
+            <h3 className="relative text-xl font-semibold text-[var(--foreground)]">{service.title}</h3>
+            <p className="relative mt-3 leading-relaxed text-[var(--muted)]">{service.description}</p>
           </Reveal>
         ))}
       </div>

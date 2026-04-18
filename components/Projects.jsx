@@ -8,7 +8,7 @@ export default function Projects({ content, projects }) {
     <SectionLayout id="projects" variant="mist" padding="default">
       <div className="mb-11 sm:mb-14 lg:mb-16">
         <Reveal>
-          <SectionIntro title={content.title} subtitle={content.subtitle} />
+          <SectionIntro title={content.title} subtitle={content.subtitle} accent="purple" />
         </Reveal>
       </div>
       <div className="grid gap-6 md:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-8">
