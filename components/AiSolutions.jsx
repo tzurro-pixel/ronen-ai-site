@@ -1,6 +1,7 @@
 import Reveal from "./Reveal";
 import SectionIntro from "./SectionIntro";
-import SectionLayout from "./SectionLayout";
+
+const AI_SOLUTIONS_BG = "/images/web-images/Gemini_Generated_Image_dtxkq4dtxkq4dtxk.png";
 
 const ctaButtonClass =
   "cta-button cta-gradient-btn motion-button inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold active:translate-y-px";
@@ -13,14 +14,28 @@ const signalChips = [
 
 export default function AiSolutions({ content }) {
   return (
-    <SectionLayout id="ai-solutions-overview" variant="cool" padding="default" withTechGrid>
-      <div className="mb-10 max-w-4xl sm:mb-14">
-        <Reveal>
-          <SectionIntro title={content.title} accent="blend" />
-        </Reveal>
-      </div>
+    <section
+      id="ai-solutions-overview"
+      className="relative isolate overflow-hidden py-16 sm:py-20 lg:py-[5.25rem]"
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${AI_SOLUTIONS_BG})` }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/45 to-slate-950/65"
+      />
 
-      <div className="space-y-7 lg:space-y-9">
+      <div className="relative z-[1] mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 max-w-4xl sm:mb-14">
+          <Reveal>
+            <SectionIntro title={content.title} accent="blend" tone="onDark" />
+          </Reveal>
+        </div>
+
+        <div className="space-y-7 lg:space-y-9">
         {content.items.map((item, index) => (
           <Reveal
             as="section"
@@ -81,7 +96,8 @@ export default function AiSolutions({ content }) {
             </div>
           </Reveal>
         ))}
+        </div>
       </div>
-    </SectionLayout>
+    </section>
   );
 }

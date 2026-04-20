@@ -20,7 +20,7 @@ const serviceIcons = [
 
 export default function Services({ content }) {
   return (
-    <SectionLayout id="services" variant="white" padding="default" withTechGrid>
+    <SectionLayout id="services" variant="aurora">
       <div className="mb-11 sm:mb-14">
         <Reveal>
           <SectionIntro title={content.title} accent="blue" />
@@ -32,7 +32,7 @@ export default function Services({ content }) {
             as="article"
             key={service.title}
             delay={index * 85}
-            className="motion-card group relative overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white p-6 backdrop-blur-[2px] sm:p-7 hover:border-[color:var(--accent-soft)]"
+            className="motion-card group relative overflow-hidden rounded-2xl border border-white/25 bg-white/95 p-6 shadow-[var(--card-shadow)] backdrop-blur-[2px] sm:p-7 hover:border-white/40"
           >
             <div
               aria-hidden

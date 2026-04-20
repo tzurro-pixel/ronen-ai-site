@@ -18,8 +18,8 @@ export default function HomePage() {
     <>
       <main>
         <Hero content={content.hero} />
-        <About content={content.about} />
         <Services content={content.services} />
+        <About content={content.about} />
         <Projects content={content.projects} projects={projects} />
         <AiSolutions content={content.aiSolutions} />
         <Contact content={content.contact} />
